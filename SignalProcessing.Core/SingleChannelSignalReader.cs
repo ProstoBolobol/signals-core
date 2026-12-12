@@ -1,19 +1,45 @@
 ﻿
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
-using System.Linq;
 
 namespace SignalProcessing.Core
 {
     public static class SingleChannelSignalReader
     {
-        public static SingleChannelSignal SignalReader(string filePath)
+        public static SingleChannelSignal Read(string filePath)
         {
             using (StreamReader reader = new StreamReader(filePath))
             {
-                double frequency = double.Parse(reader.ReadLine());
+                string frequencyLine = reader.ReadLine();
 
-                List<double> signal = new List<double>();
+                if (frequencyLine == null)
+                {
+                    throw new InvalidDataException(
+                        "Файл пуст. Ошибка.");
+                }
+
+                if (!float.TryParse(
+                    frequencyLine,
+                    NumberStyles.Float,
+                    CultureInfo.InvariantCulture,
+                    out float frequency))
+                {
+                    throw new InvalidDataException(
+                        "Некорректная частота.");
+                }
+
+                if (frequency <= 0 ||
+                    float.IsNaN(frequency) ||
+                    float.IsInfinity(frequency))
+                {
+                    throw new InvalidDataException(
+                        "Частота должна быть положительной. Ошибка.");
+                }
+
+                List<float> data = new List<float>();
+
+                int lineNumber = 1;
 
                 while (true)
                 {
@@ -22,15 +48,24 @@ namespace SignalProcessing.Core
                     if (line == null)
                         break;
 
-                    signal.Add(double.Parse(line));
+                    lineNumber++;
+
+                    if (!float.TryParse(
+                        line,
+                        NumberStyles.Float,
+                        CultureInfo.InvariantCulture,
+                        out float value))
+                    {
+                        throw new InvalidDataException(
+                            "Некорректное значение");
+                    }
+
+                    data.Add(value);
                 }
 
-                double[] arrSignal = signal.ToArray();
-
-                SingleChannelSignal data =
-                    new SingleChannelSignal(frequency, arrSignal);
-
-                return data;
+                return new SingleChannelSignal(
+                    data.ToArray(),
+                    frequency);
             }
         }
     }
