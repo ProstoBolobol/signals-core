@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="SignalProcessing.Core.Tests/SignalProcessing.Core.Tests.csproj" Id="17709597-f900-4f59-8152-904747058276" />
   <Project Path="SignalProcessing.Core/SignalProcessing.Core.csproj" Id="f9bdf06e-9ffc-4901-abd2-c2b863fae13a" />
 </Solution>
