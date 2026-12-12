@@ -99,5 +99,7 @@ namespace SignalProcessing.Core
 
             return frequency;
         }
+
+
     }
 }
