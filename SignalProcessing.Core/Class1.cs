@@ -5,29 +5,35 @@ namespace SignalProcessing.Core
 {
     public class SingleChannelSignal
     {
-        public double Frequency { get; }
+        public float[] Data { get; }
 
-        public double[] Signal { get; }
+        public float Frequency { get; }
 
-        public double[] TimeTicks
+        public float[] TimeTicks
         {
             get
             {
-                double[] timeTicks = new double[Signal.Length];
+                float[] timeTicks = new float[Data.Length];
 
-                for (int i = 0; i < timeTicks.Length; i++)
-                {
-                    timeTicks[i] = i / Frequency;
-                }
+                for (int i = 0; i < Data.Length; i++)
+                    timeTicks[i] = (float)i / Frequency;
 
                 return timeTicks;
             }
         }
 
-        public SingleChannelSignal(double frequency, double[] signal)
+        public SingleChannelSignal(float[] data, float frequency)
         {
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
+
+            if (frequency <= 0)
+                throw new ArgumentOutOfRangeException(
+                    nameof(frequency),
+                    "Частота должна быть положительной");
+
+            Data = data;
             Frequency = frequency;
-            Signal = signal;
         }
     }
 }
