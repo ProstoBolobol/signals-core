@@ -11,6 +11,7 @@ namespace SignalProcessing.Core
         private int bufferIndex;
         private int bufferCount;
         private float bufferSum;
+        private bool isInitialized;
 
         public OnlineFilter(int windowSize)
         {
@@ -27,6 +28,7 @@ namespace SignalProcessing.Core
             bufferIndex = 0;
             bufferCount = 0;
             bufferSum = 0f;
+            isInitialized = false;
         }
 
         public float[] Filter(float[] data)
@@ -41,26 +43,34 @@ namespace SignalProcessing.Core
 
             for (int i = 0; i < data.Length; i++)
             {
-                if (bufferCount < windowSize)
+                if (!isInitialized)
                 {
-                    buffer[bufferIndex] = data[i];
-                    bufferSum += data[i];
-                    bufferCount++;
+                    for (int j = 0; j < windowSize - 1; j++)
+                    {
+                        buffer[j] = data[i];
+                        bufferSum += data[i];
+                        bufferCount++;
+                    }
 
-                    bufferIndex = (bufferIndex + 1) % windowSize;
+                    bufferIndex = windowSize - 1;
+                    isInitialized = true;
+                }
 
-                    result[i] = bufferSum / bufferCount;
+                if (bufferCount == windowSize)
+                {
+                    bufferSum -= buffer[bufferIndex];
                 }
                 else
                 {
-                    bufferSum -= buffer[bufferIndex];
-                    buffer[bufferIndex] = data[i];
-                    bufferSum += data[i];
-
-                    bufferIndex = (bufferIndex + 1) % windowSize;
-
-                    result[i] = bufferSum / windowSize;
+                    bufferCount++;
                 }
+
+                buffer[bufferIndex] = data[i];
+                bufferSum += data[i];
+
+                bufferIndex = (bufferIndex + 1) % windowSize;
+
+                result[i] = bufferSum / windowSize;
             }
 
             return result;
