@@ -41,7 +41,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Class1.cs" />
+    <Compile Include="NoiseGenerator.cs" />
+    <Compile Include="NoiseParameters.cs" />
+    <Compile Include="SignalGeneratorFactory.cs" />
+    <Compile Include="SignalOperations.cs" />
+    <Compile Include="SingleChannelSignal.cs" />
+    <Compile Include="GeneratorParameters.cs" />
+    <Compile Include="ISignalGenerator.cs" />
+    <Compile Include="LineGenerator.cs" />
+    <Compile Include="LineParameters.cs" />
     <Compile Include="OfflineFilter.cs" />
     <Compile Include="OnlineFilter.cs" />
     <Compile Include="SingleChannelSignalReader.cs" />
