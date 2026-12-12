@@ -45,6 +45,7 @@
     <Compile Include="OfflineFilterTests.cs" />
     <Compile Include="OnlineFilterTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SingleChannelSignalFileTests.cs" />
     <Compile Include="SingleChannelSignalTests.cs" />
   </ItemGroup>
   <ItemGroup>

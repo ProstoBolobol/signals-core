@@ -63,6 +63,12 @@ namespace SignalProcessing.Core
                     data.Add(value);
                 }
 
+                if (data.Count == 0)
+                {
+                    throw new InvalidDataException(
+                        "В файле отсутствуют отсчёты сигнала.");
+                }
+
                 return new SingleChannelSignal(
                     data.ToArray(),
                     frequency);
