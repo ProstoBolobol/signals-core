@@ -1,21 +1,22 @@
 ﻿
+using System.Globalization;
 using System.IO;
 
 namespace SignalProcessing.Core
 {
     public static class SingleChannelSignalWriter
     {
-        public static void SignalWriter(
-            SingleChannelSignal data,
-            string filePath)
+        public static void Write(SingleChannelSignal signal, string filePath)
         {
             using (StreamWriter writer = new StreamWriter(filePath))
             {
-                writer.WriteLine(data.Frequency);
+                writer.WriteLine(
+                    signal.Frequency.ToString("R", CultureInfo.InvariantCulture));
 
-                foreach (double element in data.Signal)
+                foreach (float element in signal.Data)
                 {
-                    writer.WriteLine(element);
+                    writer.WriteLine(
+                        element.ToString("R", CultureInfo.InvariantCulture));
                 }
             }
         }

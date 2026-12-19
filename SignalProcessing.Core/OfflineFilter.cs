@@ -8,16 +8,21 @@ namespace SignalProcessing.Core
     {
         public static float[] Filter(float[] data, int windowSize)
         {
-            if (data == null || data.Length == 0)
+            if (data == null)
+                throw new ArgumentNullException(nameof(data));
+
+            if (windowSize <= 0 || windowSize % 2 == 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(windowSize),
+                    "Размер окна должен быть положительным и нечётным.");
+            }
+
+            if (data.Length == 0)
                 return Array.Empty<float>();
 
-            if (windowSize < 1)
-                windowSize = 1;
-
-            if (windowSize % 2 == 0)
-                windowSize++;
-
             int M = (windowSize - 1) / 2;
+
             float first = data[0];
             float last = data[data.Length - 1];
 
