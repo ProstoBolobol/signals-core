@@ -54,6 +54,7 @@
     <Compile Include="SineGeneratorTests.cs" />
     <Compile Include="SingleChannelSignalFileTests.cs" />
     <Compile Include="SingleChannelSignalTests.cs" />
+    <Compile Include="ThresholdAnalyzerTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk">
