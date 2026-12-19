@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace SignalProcessing.Core
@@ -45,7 +44,6 @@ namespace SignalProcessing.Core
             }
 
             float[] result = new float[totalLength];
-
             int position = 0;
 
             foreach (SingleChannelSignal signal in signals)
@@ -75,9 +73,9 @@ namespace SignalProcessing.Core
                     nameof(signals));
 
             if (signals[0] == null)
-                throw new ArgumentNullException(
-                    nameof(signals),
-                    "Список содержит null.");
+                throw new ArgumentException(
+                    "Список содержит null.",
+                    nameof(signals));
 
             float frequency = signals[0].Frequency;
 
@@ -88,18 +86,13 @@ namespace SignalProcessing.Core
                         nameof(signals),
                         "Список содержит null.");
 
-                if (Math.Abs(frequency - signal.Frequency) > 1e-5f)
-                {
+                if (Math.Abs(frequency - signal.Frequency) > 0.00001f)
                     throw new ArgumentException(
-                        $"Частоты сигналов различаются: " +
-                        $"{frequency} Гц и {signal.Frequency} Гц.",
+                        "Частоты сигналов должны совпадать.",
                         nameof(signals));
-                }
             }
 
             return frequency;
         }
-
-
     }
 }
