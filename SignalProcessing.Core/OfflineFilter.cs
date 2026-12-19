@@ -23,7 +23,7 @@ namespace SignalProcessing.Core
 
             int M = (windowSize - 1) / 2;
 
-            float first = data[0];
+            float first = data[0    ];
             float last = data[data.Length - 1];
 
             float[] extended = new float[data.Length + 2 * M];
