@@ -1,4 +1,6 @@
-﻿namespace SignalProcessing.Core
+﻿using System;
+
+namespace SignalProcessing.Core
 {
     public class SingleChannelSignal
     {

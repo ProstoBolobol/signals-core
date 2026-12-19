@@ -19,14 +19,16 @@ namespace SignalProcessing.Core
         public SingleChannelSignal Generate(SamplingParameters sampling)
         {
             Random random = randomFactory();
-            double[] data = new double[sampling.SampleCount];
+            float[] data = new float[sampling.SampleCount];
 
             for (int i = 0; i < data.Length; i++)
             {
-                data[i] = (random.NextDouble() * 2 - 1) * range;
+                data[i] = (float)((random.NextDouble() * 2 - 1) * range);
             }
 
-            return new SingleChannelSignal(sampling.SamplingRate, data);
+            return new SingleChannelSignal(
+                data,
+                sampling.SamplingRate);
         }
     }
 }

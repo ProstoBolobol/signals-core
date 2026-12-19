@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 
 namespace SignalProcessing.Core
 {
@@ -21,7 +20,7 @@ namespace SignalProcessing.Core
 
         public SingleChannelSignal Generate(SamplingParameters sampling)
         {
-            double[] data = new double[sampling.SampleCount];
+            float[] data = new float[sampling.SampleCount];
 
             for (int i = 0; i < data.Length; i++)
             {
@@ -31,7 +30,9 @@ namespace SignalProcessing.Core
                     (float)Math.Sin(2 * Math.PI / period * (t - phase));
             }
 
-            return new SingleChannelSignal(sampling.SamplingRate, data);
+            return new SingleChannelSignal(
+                data,
+                sampling.SamplingRate);
         }
     }
 }
